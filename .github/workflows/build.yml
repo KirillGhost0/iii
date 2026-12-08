@@ -1,0 +1,34 @@
+name: Build Industrial Protection
+
+on: [push, workflow_dispatch]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.8'
+
+      - run: |
+          mkdir -p /tmp/ip-tests
+          javac --release 17 -d /tmp/ip-tests src/main/java/com/industrialprotection/SphereMath.java tests/SphereMathTest.java src/main/java/com/industrialprotection/PanelMath.java tests/PanelMathTest.java
+          java -cp /tmp/ip-tests com.industrialprotection.SphereMathTest
+          java -cp /tmp/ip-tests com.industrialprotection.PanelMathTest
+
+      - run: gradle --no-daemon --stacktrace clean build
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Industrial-Protection-alpha-JAR
+          path: build/libs/industrial-protection-1.20.1-0.3.0-alpha.jar
+          if-no-files-found: error
