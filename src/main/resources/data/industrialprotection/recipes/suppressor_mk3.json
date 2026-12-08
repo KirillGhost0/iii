@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SPS",
+    "EME",
+    "SRS"
+  ],
+  "key": {
+    "S": {
+      "tag": "industrialprotection:steel"
+    },
+    "P": {
+      "item": "create:precision_mechanism"
+    },
+    "E": {
+      "item": "create:electron_tube"
+    },
+    "M": {
+      "item": "industrialprotection:suppressor_mk2"
+    },
+    "R": {
+      "item": "minecraft:redstone_block"
+    }
+  },
+  "result": {
+    "item": "industrialprotection:suppressor_mk3"
+  }
+}

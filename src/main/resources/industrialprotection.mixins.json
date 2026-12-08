@@ -1,0 +1,16 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.industrialprotection.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "mixins": [
+    "SkillMixin",
+    "KeyMixin",
+    "InfinityMixin",
+    "AttackMixin",
+    "BlockAttackMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
